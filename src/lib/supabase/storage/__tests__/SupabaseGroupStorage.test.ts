@@ -21,7 +21,7 @@ const createMockDbRow = (
 ): Database['public']['Tables']['connection_groups']['Row'] => ({
   id,
   created_at: '2024-01-01T00:00:00Z',
-  songs: [
+  items: [
     createMockSong(1, 'Song 1'),
     createMockSong(2, 'Song 2'),
     createMockSong(3, 'Song 3'),

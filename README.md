@@ -1,17 +1,17 @@
 # Musicules
 
-A song-themed connections game inspired by NYTimes Connections. Group 16 songs into 4 categories of 4!
+A music-themed connections game inspired by NYTimes Connections. Group 16 songs into 4 categories of 4!
 
 ## Features
 
-- 🎬 Dynamic puzzle generation using TMDB API
+- 🎵 Daily puzzle with curated song connections
 - 🎨 Clean UI with Mond Design System
 - 🧩 Multiple grouping strategies:
-  - Director-based (songs by same director)
-  - Actor-based (songs with same lead actor)
-  - Genre/theme-based
-  - Decade-based
+  - Artist-based (songs by same artist)
+  - Genre-based (same musical genre)
+  - Decade-based (songs from the same era)
   - Wordplay (titles with common words)
+  - Theme-based (songs about similar topics)
 - 🎯 NYTimes Connections-style gameplay
 - ⚡ Fast, modern tech stack
 
@@ -23,33 +23,28 @@ A song-themed connections game inspired by NYTimes Connections. Group 16 songs i
 - **Zustand** for state management
 - **TanStack Query** for API caching
 - **Mond Design System** for UI components
-- **TMDB API** for song data
+- **Supabase** for puzzle storage
 
 ## Setup
 
-1. **Get a TMDB API key**:
-   - Go to https://www.themusicdb.org/settings/api
-   - Create an account and request an API key
-   - Copy your API key
-
-2. **Configure environment**:
+1. **Configure environment**:
    ```bash
-   # Copy the example file and add your API key
-   cp .env.example .env.local
-   # Then edit .env.local and add your TMDB API key
+   # Copy the example file and add your credentials
+   cp .env.local.example .env.local
+   # Then edit .env.local with your Supabase credentials
    ```
 
-3. **Install dependencies**:
+2. **Install dependencies**:
    ```bash
    bun install
    ```
 
-4. **Start development server**:
+3. **Start development server**:
    ```bash
    bun run dev
    ```
 
-5. **Open in browser**:
+4. **Open in browser**:
    - Navigate to http://localhost:5173
 
 ## How to Play
@@ -97,7 +92,7 @@ bun run test     # Run tests
 - Daily puzzle mode
 - Leaderboards
 - Share results (like Wordle)
-- Song poster images
+- Album art images
 - More grouping strategies
 - Difficulty settings
 

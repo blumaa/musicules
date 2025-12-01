@@ -51,18 +51,13 @@ export class SupabaseStorage implements IPuzzleStorage {
   }
 
   /**
-   * Convert database group row to Group type for game use
-   * Note: Database uses 'films' column for backward compatibility with shared schema,
-   * but musicules treats these as songs.
+   * Convert database group row to Group type for game use.
+   * Maps 'items' from database to 'songs' for this app.
    */
   private dbGroupToGroup(row: DbGroupRow): Group {
-    // The actual database column is 'films' but TypeScript types say 'songs'
-    // Access the raw data and map to songs
-    const rawData = row as unknown as Record<string, unknown>;
-    const items = (rawData.films ?? rawData.songs) as unknown as Song[];
     return {
       id: row.id,
-      songs: items,
+      songs: row.items as unknown as Song[], // Map items → songs
       connection: row.connection,
       difficulty: (row.difficulty || 'medium') as DifficultyLevel,
       color: (row.color || 'green') as DifficultyColor,
@@ -160,20 +155,16 @@ export class SupabaseStorage implements IPuzzleStorage {
 
     // Use snapshot if available (published puzzles), otherwise fetch from connection_groups
     // The snapshot makes the puzzle self-contained for anonymous users
-    let groups: Group[];
-    if (row.groups) {
-      // Snapshot uses 'films' key for backward compatibility - map to 'songs'
-      const rawGroups = row.groups as Array<Record<string, unknown>>;
-      groups = rawGroups.map((g) => ({
-        id: g.id as string,
-        songs: (g.films ?? g.songs) as Song[],
-        connection: g.connection as string,
-        difficulty: (g.difficulty || 'medium') as DifficultyLevel,
-        color: (g.color || 'green') as DifficultyColor,
-      }));
-    } else {
-      groups = await this.fetchGroupsByIds(row.group_ids);
-    }
+    // Map 'items' from database snapshot to 'songs' for this app
+    const groups: Group[] = row.groups
+      ? (row.groups as unknown as Array<{ id: string; items: Song[]; connection: string; difficulty: string; color: string }>).map(g => ({
+          id: g.id,
+          songs: g.items, // Map items → songs
+          connection: g.connection,
+          difficulty: (g.difficulty || 'medium') as DifficultyLevel,
+          color: (g.color || 'green') as DifficultyColor,
+        }))
+      : await this.fetchGroupsByIds(row.group_ids);
 
     // Extract all songs from groups
     const songs = groups.flatMap((group) => group.songs);

@@ -33,13 +33,14 @@ export class SupabaseGroupStorage implements IGroupStorage {
   constructor(private supabase: SupabaseClient<Database>) {}
 
   /**
-   * Convert database row to StoredGroup
+   * Convert database row to StoredGroup.
+   * Maps 'items' from database to 'songs' for this app.
    */
   private rowToStoredGroup(row: DbGroupRow): StoredGroup {
     return {
       id: row.id,
       createdAt: new Date(row.created_at).getTime(),
-      songs: row.songs as unknown as Song[],
+      songs: row.items as unknown as Song[], // Map items → songs
       connection: row.connection,
       connectionType: row.connection_type,
       difficultyScore: row.difficulty_score,
@@ -53,11 +54,12 @@ export class SupabaseGroupStorage implements IGroupStorage {
   }
 
   /**
-   * Convert GroupInput to database insert format
+   * Convert GroupInput to database insert format.
+   * Maps 'songs' from app to 'items' for database.
    */
   private groupToInsert(group: GroupInput): DbGroupInsert {
     return {
-      songs: group.songs as unknown as DbGroupInsert['songs'],
+      items: group.songs as unknown as DbGroupInsert['items'], // Map songs → items
       connection: group.connection,
       connection_type: group.connectionType,
       difficulty_score: group.difficultyScore,
