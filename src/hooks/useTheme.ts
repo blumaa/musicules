@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 
 type Theme = 'light' | 'dark';
 
-const STORAGE_KEY = 'musicules-theme';
+const STORAGE_KEY = 'musiclues-theme';
 
 /**
  * Gets the user's system color scheme preference

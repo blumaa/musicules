@@ -1,6 +1,6 @@
 # Supabase Setup
 
-This directory contains SQL migrations for the Musicules database schema.
+This directory contains SQL migrations for the Musiclues database schema.
 
 ## Quick Start
 

@@ -1,4 +1,4 @@
-# Musicules
+# Musiclues
 
 A music-themed connections game inspired by NYTimes Connections. Group 16 songs into 4 categories of 4!
 

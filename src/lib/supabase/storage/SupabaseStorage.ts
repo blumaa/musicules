@@ -52,12 +52,15 @@ export class SupabaseStorage implements IPuzzleStorage {
 
   /**
    * Convert database group row to Group type for game use.
-   * Maps 'items' from database to 'songs' for this app.
+   * Database column is 'items' - we map it to 'songs' for this app.
    */
   private dbGroupToGroup(row: DbGroupRow): Group {
+    // Access raw data to get 'items' column (database schema uses 'items')
+    const rawRow = row as unknown as Record<string, unknown>;
+    const items = rawRow.items as Song[];
     return {
       id: row.id,
-      songs: row.items as unknown as Song[], // Map items → songs
+      songs: items,
       connection: row.connection,
       difficulty: (row.difficulty || 'medium') as DifficultyLevel,
       color: (row.color || 'green') as DifficultyColor,
@@ -155,16 +158,20 @@ export class SupabaseStorage implements IPuzzleStorage {
 
     // Use snapshot if available (published puzzles), otherwise fetch from connection_groups
     // The snapshot makes the puzzle self-contained for anonymous users
-    // Map 'items' from database snapshot to 'songs' for this app
-    const groups: Group[] = row.groups
-      ? (row.groups as unknown as Array<{ id: string; items: Song[]; connection: string; difficulty: string; color: string }>).map(g => ({
-          id: g.id,
-          songs: g.items, // Map items → songs
-          connection: g.connection,
-          difficulty: (g.difficulty || 'medium') as DifficultyLevel,
-          color: (g.color || 'green') as DifficultyColor,
-        }))
-      : await this.fetchGroupsByIds(row.group_ids);
+    // Database uses 'items' key - we map it to 'songs' for this app
+    let groups: Group[];
+    if (row.groups) {
+      const rawGroups = row.groups as Array<Record<string, unknown>>;
+      groups = rawGroups.map(g => ({
+        id: g.id as string,
+        songs: g.items as Song[],
+        connection: g.connection as string,
+        difficulty: ((g.difficulty as string) || 'medium') as DifficultyLevel,
+        color: ((g.color as string) || 'green') as DifficultyColor,
+      }));
+    } else {
+      groups = await this.fetchGroupsByIds(row.group_ids);
+    }
 
     // Extract all songs from groups
     const songs = groups.flatMap((group) => group.songs);

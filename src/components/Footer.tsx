@@ -1,4 +1,5 @@
 import { Box, Text, Link } from "@mond-design-system/theme";
+import { SITE_NAME } from "../constants";
 import "./Footer.css";
 
 export function Footer() {
@@ -8,26 +9,22 @@ export function Footer() {
     <footer className="footer">
       <Box display="flex" alignItems="center" justifyContent="center" paddingBottom="2" gap="xxs">
         <Text size="2xs" semantic="secondary">
-          © {currentYear} Musicules
+          © {currentYear} {SITE_NAME}
         </Text>
         <Text size="2xs" semantic="secondary">
           |
         </Text>
-        <Link
-          href="https://github.com/blumaa/mond-design-system"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Text size="xs" semantic="secondary">
-            Built with Mond Design System
+        <Link href="/about" target="_blank" rel="noopener noreferrer">
+          <Text size="2xs" semantic="secondary">
+            About
           </Text>
         </Link>
         <Text size="2xs" semantic="secondary">
           |
         </Text>
-        <Link href="mailto:blumaa@gmail.com">
+        <Link href="/privacy" target="_blank" rel="noopener noreferrer">
           <Text size="2xs" semantic="secondary">
-            Contact
+            Privacy
           </Text>
         </Link>
       </Box>
